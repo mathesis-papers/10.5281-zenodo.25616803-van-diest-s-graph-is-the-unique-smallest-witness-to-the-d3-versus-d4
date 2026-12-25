@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 81814,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "51fe96e8367e13c43020ff6466251dfd1d7440f03f26a04488e46e85902ae9d2",
+      "sha256": "51fe96e8367e13c43020ff6466251dfd1d7440f03f26a04488e46e85902ae9d2"
+    },
+    "source": {
+      "bytes": 14282,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "6120758762751f3c48d443624109c45aa5415450384c972e489d26cd966bce4e",
+      "sha256": "6120758762751f3c48d443624109c45aa5415450384c972e489d26cd966bce4e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "By enumerating extensions of the Grötzsch graph, we prove that Van Diest’s 14-vertex example (19 December 2026, §9.10, p. 31) is the unique smallest witness to Conjecture 5.3 of Łuczak, Polcyn and Reiher (arXiv:2406.10745v1, §5.1, p. 37). Deleting the endpoints of an edge from the folded 5-cube gives this example. A neighbourhood count explains why the deletion preserves the separation of D₃ from D₄ and identifies every failing twelve-term sequence.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ba668046c63dccaf88b24e1a5951e0b4177a31e0",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 81814,
+      "sha256": "51fe96e8367e13c43020ff6466251dfd1d7440f03f26a04488e46e85902ae9d2",
+      "url": "/api/v1/collected-papers/luczak-polcyn-reiher-conjecture-5-3/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T23:34:09.913476190Z",
+    "record": "luczak-polcyn-reiher-conjecture-5-3",
+    "repository_name": "10.5281-zenodo.25616803-van-diest-s-graph-is-the-unique-smallest-witness-to-the-d3-versus-d4",
+    "source": {
+      "bytes": 14282,
+      "sha256": "6120758762751f3c48d443624109c45aa5415450384c972e489d26cd966bce4e",
+      "url": "/api/v1/collected-papers/luczak-polcyn-reiher-conjecture-5-3/files/source?version=2"
+    },
+    "title": "Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T23:34:09.913476190Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "luczak-polcyn-reiher-conjecture-5-3"
+  }
+}

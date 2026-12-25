@@ -1,0 +1,23 @@
+{
+  "id": "luczak-polcyn-reiher-conjecture-5-3",
+  "revision": 2,
+  "problem_ids": [
+    "luczak-polcyn-reiher-conjecture-5-3"
+  ],
+  "topic": "Minimum order for separating D₃ from D₄ in maximal triangle-free graphs",
+  "title": "Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "By enumerating extensions of the Grötzsch graph, we prove that Van Diest’s 14-vertex example (19 December 2026, §9.10, p. 31) is the unique smallest witness to Conjecture 5.3 of Łuczak, Polcyn and Reiher (arXiv:2406.10745v1, §5.1, p. 37). Deleting the endpoints of an edge from the folded 5-cube gives this example. A neighbourhood count explains why the deletion preserves the separation of D₃ from D₄ and identifies every failing twelve-term sequence.",
+  "summary": "Van Diest gave a 14-vertex example separating D₃ from D₄. We prove its minimality and uniqueness by enumerating extensions of the Grötzsch graph. The squares of the folded 5-cube classify all failing twelve-term sequences, including those in blow-ups of the example.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean"
+}

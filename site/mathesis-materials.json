@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25616803-van-diest-s-graph-is-the-unique-smallest-witness-to-the-d3-versus-d4/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25616803-van-diest-s-graph-is-the-unique-smallest-witness-to-the-d3-versus-d4/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25616803-van-diest-s-graph-is-the-unique-smallest-witness-to-the-d3-versus-d4",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25616803-van-diest-s-graph-is-the-unique-smallest-witness-to-the-d3-versus-d4/",
+  "slides": [],
+  "version": 2,
+  "visualizations": [],
+  "work": "luczak-polcyn-reiher-conjecture-5-3"
+}

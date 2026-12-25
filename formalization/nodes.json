@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:luczak-polcyn-reiher-conjecture-5-3:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ba668046c63dccaf88b24e1a5951e0b4177a31e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean"
+      },
+      "lineage": "collected:luczak-polcyn-reiher-conjecture-5-3:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "luczak-polcyn-reiher-conjecture-5-3",
+      "scope": "in_scope",
+      "statement": "Among finite simple triangle-free graphs in which adding any missing edge\ncreates a triangle, consider those with the following two properties.\nFor $m=1,2,3$, every sequence of $3m$ vertices has $m+1$ positions with a\ncommon neighbour. Some sequence of twelve vertices has no five such positions.\nRepetitions are allowed throughout. The least order is $14$, and up to\nisomorphism the only graph of this order is obtained from the four-bit\nbinary representations of $2,\\ldots,15$ by joining words that differ in\none or four coordinates.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher",
+      "toolchain": null,
+      "version": 2,
+      "work": "luczak-polcyn-reiher-conjecture-5-3"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:luczak-polcyn-reiher-conjecture-5-3:2:s2",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "ba668046c63dccaf88b24e1a5951e0b4177a31e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean"
+      },
+      "lineage": "collected:luczak-polcyn-reiher-conjecture-5-3:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "luczak-polcyn-reiher-conjecture-5-3",
+      "scope": "in_scope",
+      "statement": "Let $F$ be the graph on all four-bit words with edges at Hamming distance one or four.\nLet $R$ be empty, a single vertex, or the two ends of an edge of $F$.\nThe induced graph $F-R$ is maximal triangle-free. For every positive\ninteger $m$ and sequence of $3m$ vertices of $F-R$, with repetitions allowed,\nsome vertex of $F-R$ is adjacent to at least $m+1$ terms if and only if some\nvertex of $F$ is. For $m\\le4$ the test fails precisely when $m=4$ and the\nsequence lists once each vertex outside a four-cycle of $F$ containing $R$.\nFor $|R|=0,1,2$ there are respectively $40,10,4$ such multisets.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher",
+      "toolchain": null,
+      "version": 2,
+      "work": "luczak-polcyn-reiher-conjecture-5-3"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:luczak-polcyn-reiher-conjecture-5-3:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ba668046c63dccaf88b24e1a5951e0b4177a31e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean"
+      },
+      "lineage": "collected:luczak-polcyn-reiher-conjecture-5-3:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "luczak-polcyn-reiher-conjecture-5-3",
+      "scope": "in_scope",
+      "statement": "Let $G$ be the graph on the four-bit words for $2,\\ldots,15$, with edges\nat Hamming distance one or four. Every sequence of $3m$ vertices of $G$ for\n$1\\le m\\le3$ has $m+1$ independent positions with a common neighbour,\nallowing repetitions. Positions are independent if no two of their terms are adjacent.\nYet the twelve distinct terms $4,\\ldots,15$ have no five independent positions.\nBoth properties hold for every blow-up of $G$, formed by replacing vertices\nby nonempty independent sets and edges by complete bipartite graphs, with\none representative per indicated set for the twelve terms. In fact, a\ntwelve-term sequence in such a blow-up has no five positions with a common\nneighbour if and only if its class labels list once each word outside a\nfour-cycle containing $0,1$ in the full graph on $0,\\ldots,15$ with the same\ndistance rule. Each such sequence has no five independent positions.\nThus the finite orders of maximal triangle-free graphs satisfying the common-neighbour\ntest above for $m=1,2,3$ but admitting a twelve-term sequence with no five\npositions having a common neighbour are exactly the integers $n\\ge14$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher",
+      "toolchain": null,
+      "version": 2,
+      "work": "luczak-polcyn-reiher-conjecture-5-3"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Van Diest's graph is the unique smallest witness to the D3 versus D4 conjecture of \L{}uczak, Polcyn and Reiher},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Common neighbours in triangle-free graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Van Diest's graph is the unique smallest witness to the $\mathcal D_3$ versus $\mathcal D_4$ conjecture of \L{}uczak, Polcyn and Reiher}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+By enumerating extensions of the Gr\"otzsch graph, we prove that Van Diest's 14-vertex example (19 December 2026, \cite{VD}, \S9.10, p.~31) is the unique smallest witness to Conjecture~5.3 of \L{}uczak, Polcyn and Reiher (arXiv:2406.10745v1, \S5.1, p.~37). Deleting the endpoints of an edge from the folded 5-cube gives this example. A neighbourhood count explains why the deletion preserves the separation of $\mathcal D_3$ from $\mathcal D_4$ and identifies every failing twelve-term sequence.
+\end{abstract}
+
+\section{The minimum order}
+
+In a simple graph, a sequence of $3m$ vertices passes the test at $m$ if some
+vertex is adjacent to at least $m+1$ terms. Repetitions are allowed and each
+position counts. Property $\mathcal D_k$ requires every sequence to pass for
+each $1\le m\le k$ \cite[Definition~1.1, p.~3]{LPR}.
+\L{}uczak, Polcyn and Reiher state the following conjecture
+\cite[\S5.1, Conjecture~5.3, p.~37]{LPR}.
+\begin{quote}
+\textquotedblleft There is a finite maximal triangle-free graph $G$ satisfying $\mathcal D_3$
+but not $\mathcal D_4$.\textquotedblright
+\end{quote}
+The minimum order is fourteen. Van Diest \cite[\S9.10, p.~31]{VD}
+gives the graph $Y_{14}$, reports its sequence counts and makes minimality
+conditional on the completeness of a graph census. We remove this condition
+and prove uniqueness. The key reduction comes from Theorems~1.2 and~1.3(a) of \cite[p.~4]{LPR}.
+Every example must contain the same eleven-vertex graph, leaving at most
+three vertices to add when seeking a smallest example.
+
+\begin{theorem}\label{min}
+Among finite simple triangle-free graphs in which adding any missing edge
+creates a triangle, consider those with the following two properties.
+For $m=1,2,3$, every sequence of $3m$ vertices has $m+1$ positions with a
+common neighbour. Some sequence of twelve vertices has no five such positions.
+Repetitions are allowed throughout. The least order is $14$, and up to
+isomorphism the only graph of this order is obtained from the four-bit
+binary representations of $2,\ldots,15$ by joining words that differ in
+one or four coordinates.
+\end{theorem}
+
+We first prove the separation directly. Section~\ref{enumeration} proves
+minimality and uniqueness by a finite computation.
+
+\section{Which sequences fail?}
+Write $F$ for the graph on all sixteen four-bit words with the same adjacency
+rule. This is the folded 5-cube \cite[Constructions]{B}. Identifying antipodes
+of the 5-cube and taking representatives ending in zero gives the four-bit
+model. A flip in the last coordinate then complements the other four.
+Eppstein \cite{E} describes this model and the subgraph left by removing a
+four-cycle, which we call a square.
+
+\begin{proposition}\label{square}
+Let $F$ be the graph on all four-bit words with edges at Hamming distance one or four.
+Let $R$ be empty, a single vertex, or the two ends of an edge of $F$.
+The induced graph $F-R$ is maximal triangle-free. For every positive
+integer $m$ and sequence of $3m$ vertices of $F-R$, with repetitions allowed,
+some vertex of $F-R$ is adjacent to at least $m+1$ terms if and only if some
+vertex of $F$ is. For $m\le4$ the test fails precisely when $m=4$ and the
+sequence lists once each vertex outside a four-cycle of $F$ containing $R$.
+For $|R|=0,1,2$ there are respectively $40,10,4$ such multisets.
+\end{proposition}
+
+Van Diest reports the count four for $Y_{14}$ in \cite[\S9.10, p.~31]{VD}.
+For $R=\varnothing$, the proof of $\mathcal D_3$ below follows the deficit
+argument in the \hyperref[formal]{Lean proof} for $F$.
+
+\begin{proof}
+In $\mathbb F_2^4$ the five steps are the four unit vectors and their sum.
+The ten unordered pairs of distinct steps have distinct sums, the six
+words of weight two and the four of weight three. Thus adjacent vertices
+have no common neighbour and distinct nonadjacent vertices have two,
+one for each order of the steps. These two are nonadjacent, so at most
+one is deleted. This proves maximal triangle-freeness in all three cases.
+
+Let $A$ be the adjacency matrix of $F$, $I$ the identity and $J$ the all-ones
+matrix. The two-step counts above give $A^2=3I-2A+2J$. Let $u_v$ be the
+multiplicity of $v$ in the sequence, zero on $R$. Put $b=m\mathbf1-Au$,
+where $\mathbf1$ is the all-ones column. These integer deficits sum to
+$16m-5(3m)=m$. Substituting $Au=m\mathbf1-b$ and $Ju=3m\mathbf1$ into
+$Ab=5m\mathbf1-A^2u$ gives
+\begin{equation}\label{def}
+ 3u_v+2b_v+\sum_{w\sim v}b_w=m .
+\end{equation}
+Suppose the sequence fails in $F-R$. Then $b_w\ge0$ outside $R$.
+For $v\in R$, subtracting \eqref{def} from $\sum_w b_w=m$ gives
+\[
+ b_v=\sum_{w\ne v,\,w\not\sim v} b_w\ge0,
+\]
+since all other deleted vertices are adjacent to $v$. Thus the sequence
+fails in $F$ as well. The converse follows by inclusion.
+
+For $m=1,2$ nonnegativity in \eqref{def} forces $u=0$, an impossibility.
+For $m=3$ each deficit is at most one. At each of the three vertices with
+deficit one, equation~\eqref{def} forces exactly one neighbour with deficit
+one. Their induced graph would have odd degree sum.
+
+For $m=4$, equation~\eqref{def} gives $u_v\le1$ everywhere. At each of the twelve used vertices it then forces $b_v=0$. Thus each used vertex has exactly one neighbour in the
+omitted set $S$. Of the $4\cdot5$ incidences at $S$, twelve go outside,
+leaving four internal edges. A triangle-free graph on four vertices with
+four edges is a square, since a vertex of degree three would leave its
+neighbours independent and allow only three edges. Section~\ref{packing}
+also derives the distinctness and the four neighbours per used vertex in $F$
+from the equality case of Krotov and Potapov \cite{KP}.
+
+Conversely, no outside vertex can meet a square twice. Consecutive corners
+have no common neighbour and opposite corners already have two on the
+square. The twelve edges leaving the square therefore meet all twelve
+outside vertices once each. The counts on the complementary sequence are
+three on the square and four elsewhere. For example, omitting the words
+beginning with $00$ leaves the words $4,\ldots,15$.
+Every pair of neighbours of a vertex determines a unique square through it,
+by the common neighbour counts. Hence each vertex lies on $\binom52=10$
+squares, each edge on four, and there are $16\cdot10/4=40$ in all.
+\end{proof}
+
+The forty squares are also the minimum total dominating sets of $F$.
+Indeed a set meeting every open neighbourhood has size at least
+$\lceil16/5\rceil=4$, and a four-set does so exactly when its complement
+fails at $m=4$. The minimum and the count agree with Weisstein's entries
+\cite{OE}.
+
+\section{Extensions of the Gr\"otzsch graph}\label{enumeration}
+
+\begin{proof}[Proof of Theorem~\ref{min}]
+Proposition~\ref{square} with $R=\{0,1\}$ gives the upper bound.
+The bijection from Van Diest's $Y_{14}$ \cite[p.~31]{VD} to this graph
+sends vertices $0,\ldots,13$ in graph6 order \cite{McK} to
+\[
+ (2,15,8,4,5,9,14,3,12,11,7,6,10,13).
+\]
+The string \verb|M?CaC?rTRQQpicrG?| gives exactly the pairs at distance
+one or four under this map, as checked by \texttt{check.py}.
+
+Take a smallest example $G$. It has no twins, that is, two vertices with
+equal open neighbourhoods \cite[pp.~4--5]{LPR}. Deleting one twin preserves
+maximality since the other can replace it as a common neighbour.
+Replacing every occurrence of the deleted twin by its mate preserves all
+counts at surviving vertices, and the lost count duplicates the mate's.
+Thus deletion preserves both sequence properties.
+
+By \cite[Theorem~1.3(a), p.~4]{LPR}, if $G$ omitted the Gr\"otzsch graph
+it would be a blow-up of an Andr\'asfai graph. Such a blow-up replaces each
+vertex by a nonempty independent set and each edge by all edges between
+the two corresponding sets. Theorem~1.2 of the same paper would then give
+$\mathcal D_4$. Hence $G$ contains the Gr\"otzsch graph $H$, necessarily
+induced since $H$ is maximal triangle-free \cite[\S3, p.~7]{LPR}.
+
+Use Mycielski's construction \cite[p.~161]{Myc} on the five-cycle
+\cite[Fig.~1.2, p.~2]{LPR}. With indices modulo five, $H$ has vertices
+$x_i,y_i,z$ and edges $x_ix_{i+1},y_ix_{i\pm1},zy_i$.
+For each of the $r\le3$ further vertices choose its neighbourhood in $H$
+from the 103 independent sets, including the empty set, found by testing
+all $2^{11}$ subsets. Order these sets by their binary masks, allowing ties.
+Relabelling the new vertices achieves this order. Try all $2^{\binom{r}{2}}$
+graphs on the new vertices. Thus even repeated choices with different
+adjacencies among new vertices are covered.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Order & Candidates & Maximal, twin-free & Pass at $2$ & Classes & Separating classes\\
+\midrule
+11 & 1 & 1 & 1 & 1 & 0\\
+12 & 103 & 5 & 5 & 1 & 0\\
+13 & 10\,712 & 40 & 5 & 1 & 0\\
+14 & 1\,499\,680 & 500 & 40 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the finite tests in \texttt{least.py}. Keep distinct neighbourhoods
+and require, for each distinct pair, that adjacency be equivalent to having
+no common neighbour. This tests triangle-freeness and maximality together.
+One may reject a new edge with a common old neighbour immediately. Likewise,
+a missing old--new edge with no common old neighbour requires a common new
+neighbour. The test at $1$ is automatic since among three positions some
+pair is equal or nonadjacent, and every vertex has positive degree.
+
+Test at $2$, then group survivors by isomorphism. An isomorphism must preserve
+degrees, neighbour degrees and adjacency to all vertices already matched.
+Try every image satisfying these conditions and compare all neighbourhoods
+at completion. Test one representative per class at $3$ and $4$, counting
+classes passing at $3$ and failing at $4$ in the last column. For each $m$,
+append vertices in nondecreasing order, starting with the empty sequence.
+Stop a branch as soon as a count exceeds $m$, since it cannot decrease.
+A branch reaching length $3m$ is exactly a failure, and sorting loses none.
+The sole separating class matches $Y_{14}$ by the same isomorphism test.
+\end{proof}
+
+\newpage
+\begin{corollary}
+Let $G$ be the graph on the four-bit words for $2,\ldots,15$, with edges
+at Hamming distance one or four. Every sequence of $3m$ vertices of $G$ for
+$1\le m\le3$ has $m+1$ independent positions with a common neighbour,
+allowing repetitions. Positions are independent if no two of their terms are adjacent.
+Yet the twelve distinct terms $4,\ldots,15$ have no five independent positions.
+Both properties hold for every blow-up of $G$, formed by replacing vertices
+by nonempty independent sets and edges by complete bipartite graphs, with
+one representative per indicated set for the twelve terms. In fact, a
+twelve-term sequence in such a blow-up has no five positions with a common
+neighbour if and only if its class labels list once each word outside a
+four-cycle containing $0,1$ in the full graph on $0,\ldots,15$ with the same
+distance rule. Each such sequence has no five independent positions.
+Thus the finite orders of maximal triangle-free graphs satisfying the common-neighbour
+test above for $m=1,2,3$ but admitting a twelve-term sequence with no five
+positions having a common neighbour are exactly the integers $n\ge14$.
+\end{corollary}
+\begin{proof}
+Neighbourhoods are independent, so Theorem~\ref{min} gives the first claim.
+The graph on $4,\ldots,15$ is the configuration in
+\cite[proof of Lemma~4.2, Fig.~4.4(d), p.~14]{LPR}. There
+\L{}uczak, Polcyn and Reiher observe that its independence number is four.
+See also Van Diest \cite[Lemma~A.3, p.~37]{VD}. In the order
+$a_1,\ldots,a_4,b_1,\ldots,b_4,c_1,\ldots,c_4$ the labels are
+\[
+  (4,9,7,10,\,8,5,11,6,\,12,13,15,14).
+\]
+Indeed, the pairs at distance one or four are exactly $a_i b_j$ for
+$i\ne j$, the pairs $a_i c_i,b_i c_i$ and the edges of the cycle
+$c_1c_2c_3c_4c_1$.
+
+For a second proof, suppose five vertices outside a square in $F$ are
+independent. As observed by Eppstein \cite{E}, any independent five-set in the folded
+cube is a neighbourhood. To see this, use the even five-bit representatives
+of the antipodal pairs. Adjacency means distance four. Translate a member
+to zero by adding it modulo two. The other four words have weight two and
+their supports meet pairwise. Four distinct pairwise intersecting pairs
+share a point, since otherwise they form a triangle with no possible fourth
+pair. They are thus all four pairs through one point. The word with a zero
+there and ones elsewhere is adjacent to all five words. Translating back
+would give a common neighbour in the full graph, contrary to
+Proposition~\ref{square} with $R=\varnothing$ for this square complement.
+For $4,\ldots,15$ the omitted square is $0,1,3,2$ and the four $a_i$
+give an independent set.
+
+A sequence in a blow-up has a common neighbour on a given set of
+positions exactly when its projection to $G$ does. Project the neighbour
+in one direction and choose any member of its class in the other
+\cite[p.~4]{LPR}. Proposition~\ref{square} now gives both the short
+sequence tests and the claimed classification. In each failure the labels
+are distinct, so the representatives induce the same graph as their labels. A blow-up is triangle-free and every missing edge
+has a common neighbour, using a neighbouring class for a pair in a single
+class. Enlarging just one class realizes every order from fourteen on.
+Theorem~\ref{min} excludes smaller orders.
+\end{proof}
+This separates the relaxed properties $\mathcal Q_3$ and $\mathcal Q_4$
+of \cite[p.~37]{LPR}, where $m+2$ independent positions also suffice.
+Thus $\mathcal D_3$ cannot replace $\mathcal D_4$ in
+\cite[Theorem~1.2, p.~4]{LPR}, as also noted in \cite[Corollary~F, p.~31]{VD}.
+Any threshold $\ell$ in
+\cite[Conjecture~5.7, p.~39]{LPR} forcing all $\mathcal D_k$ from
+$\mathcal D_\ell$ must be at least four, even for finite graphs.
+
+\newpage
+\section{Other proofs of existence}\label{packing}
+
+The separation itself also follows from older packing bounds. Use the even
+representatives again.
+The neighbours of an even word are the even words at distance one from its
+complement. A failing sequence in $F$ therefore gives an even-weight multiset
+with at most $m$ terms in each radius-one ball. This holds at even centres
+too, since all copies of any word lie in a ball about an odd neighbour.
+
+Krotov and Potapov \cite[v1, Theorem~2(a) and Corollary~1, pp.~3--4]{KP}
+bound the size at length five by $(7m-4+(m\bmod 2))/2$.
+For the explicit multiset formulation and equality conditions see
+\cite[v3, Theorem~5(a) and Corollary~2(i)--(ii), pp.~5--7]{KP}.
+At equality the words are distinct and each has $\lfloor 5(m-1)/2\rfloor$
+others at distance two. For $m=1,2,3$ the bounds are $2,5,9$. Equality at nine would force distinct words and five
+others at distance two from each. Each would then have three at distance
+four, giving odd degree sum $27$. Together with the square construction
+this yields the separation on sixteen vertices.
+
+For $m=4$ the bound is twelve. A failure in $F$ therefore uses twelve
+distinct words. Each has seven others at distance two and the remaining
+four at distance four. This gives the same count of twelve edges to the
+omitted set as in Proposition~\ref{square}, so that set is a square.
+The transfer from $F-R$ to $F$ for arbitrary $m$ uses equation~\eqref{def}.
+
+A different route uses the argument of \L{}uczak, Polcyn and Reiher for
+Henson's infinite graph \cite[Lemma~2.1, p.~74]{H},
+\cite[Theorem~5.8, pp.~39--40]{LPR}. Carter \cite[Theorem~1.1, p.~1]{C}
+and subsequently Lockhart, extending Carter's construction
+\cite[Corollary~1.8, p.~4]{L}, supply finite
+triangle-free graphs with the required extension property. For disjoint
+sets $U,V$ of combined size at most eleven with $U$ independent, a vertex
+outside both is adjacent to all of $U$ and none of $V$. Nonadjacent pairs
+thus have common neighbours. For $m\le3$, join positions whose terms are
+adjacent. The triangle-free graph on these $3m$ positions has an independent
+set of size $m+1$ by the small Ramsey bounds used in \cite[p.~39]{LPR}.
+The corresponding terms have a common neighbour by extension.
+Successively prescribing adjacency to the preceding vertices embeds the
+twelve-vertex triangle-free graph of independence number four in
+\cite[Fig.~5.1, p.~38]{LPR}. Its vertices fail at $m=4$, since neighbourhoods
+are independent.
+
+Badalov \cite[\S6, p.~5]{Bad} gives a sixteen-vertex example by joining
+disjoint masks. This is the graph $X_{16}$ of Van Diest
+\cite[Table~1, p.~10, and Corollary~F, p.~31]{VD}.
+It has twelve vertices of degree five and four of degree six, whereas $F$
+is regular of degree five \cite[\S6, p.~5]{Bad}.
+The map from Badalov's rows to the graph6 order in Table~1 is
+\[
+ (0,3,2,4,6,10,12,13,7,14,8,15,1,5,9,11),
+\]
+as verified in \texttt{check.py}.
+
+\paragraph{Verification.}\label{formal}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ba668046c63dccaf88b24e1a5951e0b4177a31e0/D5/S3/Combinatorics/Graph/Saturation/ClebschSequenceSeparation.lean}{\texttt{luczak\_polcyn\_reiher\_conjecture\_5\_3}}
+proves existence on sixteen vertices. Its proof establishes maximal
+triangle-freeness and $\mathcal D_3$ for $F$ and uses $4,\ldots,15$ to
+disprove $\mathcal D_4$. Proposition~\ref{square} gives the deletion and
+classification arguments in full. The finite part of Theorem~\ref{min}
+uses \texttt{least.py}. The accompanying \texttt{check.py} also tests
+all four lengths for the three graphs obtained by deleting none, $0$,
+or $0$ and $1$.
+
+\newpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bad} E. Badalov, \emph{Maximal triangle-free graphs at minimum degree one third of their order},
+\href{https://doi.org/10.6084/m9.figshare.35185549.v1}{Figshare, version 1, 2 December 2026}.
+\bibitem{B} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/Clebsch.html}{\emph{Clebsch graph}},
+\textquotedblleft Constructions\textquotedblright\ (the degree-five complement in that convention).
+\bibitem{C} D. Carter, \emph{Finite $k$-existentially complete triangle-free graphs for all $k$},
+\href{https://arxiv.org/pdf/2611.38718v1}{arXiv:2611.38718v1} (2026).
+\bibitem{E} D. Eppstein, \href{https://11011110.github.io/blog/2014/03/08/induced-clebsch-subgraphs.html}{\emph{Induced Clebsch subgraphs}}, 8 March 2014.
+\bibitem{H} C.~W. Henson, \href{https://doi.org/10.2140/pjm.1971.38.69}{\emph{A family of countable homogeneous graphs}},
+Pacific J. Math. 38 (1971), 69--83.
+\bibitem{KP} D.~S. Krotov and V.~N. Potapov, \emph{On two-fold packings of radius-1 balls in Hamming graphs},
+\href{https://arxiv.org/pdf/1902.00023v1}{arXiv:1902.00023v1} (2019).
+Expanded as \emph{On multifold packings of radius-1 balls in Hamming graphs},
+\href{https://arxiv.org/pdf/1902.00023v3}{arXiv:1902.00023v3} (2020), Theorem~5(a) and Corollary~2(i)--(ii), pp.~5--7.
+\bibitem{L} C.~M. Lockhart, \emph{Fra\"iss\'e limits of hereditary classes with free amalgamation are pseudofinite},
+\href{https://arxiv.org/pdf/2612.25841v1}{arXiv:2612.25841v1} (2026).
+\bibitem{LPR} T.~\L{}uczak, J.~Polcyn and C.~Reiher,
+\emph{Strong Brandt-Thomass\'e Theorems},
+\href{https://arxiv.org/pdf/2406.10745v1}{arXiv:2406.10745v1} (2024).
+Journal version \href{https://doi.org/10.1002/jgt.70117}{doi:10.1002/jgt.70117}.
+\bibitem{McK} B. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/formats.txt}{\emph{Description of graph6, sparse6 and digraph6 encodings}}, graph6 format, April 2022.
+\bibitem{Myc} J. Mycielski, \href{https://doi.org/10.4064/cm-3-2-161-162}{\emph{Sur le coloriage des graphs}},
+Colloq. Math. 3 (1955), 161--162.
+\bibitem{VD} M.~L. Van Diest, \emph{Maximal triangle-free graphs with minimum degree at least $n/3$},
+\href{https://doi.org/10.5281/zenodo.25429636}{Zenodo, 19 December 2026}.
+\bibitem{OE} Eric W. Weisstein,
+\href{https://oeis.org/A302613}{\emph{Total domination number of the $n$-folded cube graph.}}
+OEIS A302613 (2018), and
+\href{https://oeis.org/A347642}{\emph{Number of minimum total dominating sets in the $n$-folded cube graph.}}
+OEIS A347642 (2021), both at $n=5$.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
