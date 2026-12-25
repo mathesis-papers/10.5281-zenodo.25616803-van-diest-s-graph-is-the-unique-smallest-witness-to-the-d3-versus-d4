@@ -5,13 +5,15 @@
 By enumerating extensions of the Grötzsch graph, we prove that Van Diest’s 14-vertex example (19 December 2026, §9.10, p. 31) is the unique smallest witness to Conjecture 5.3 of Łuczak, Polcyn and Reiher (arXiv:2406.10745v1, §5.1, p. 37). Deleting the endpoints of an edge from the folded 5-cube gives this example. A neighbourhood count explains why the deletion preserves the separation of D₃ from D₄ and identifies every failing twelve-term sequence.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25616804](https://doi.org/10.5281/zenodo.25616804)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25616803](https://doi.org/10.5281/zenodo.25616803)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [luczak-polcyn-reiher-conjecture-5-3](https://mathesis-omega-research.apps.chrono-ai.fun/papers/luczak-polcyn-reiher-conjecture-5-3?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/luczak-polcyn-reiher-conjecture-5-3?version=2
+Haobo Ma, Wenlin Zhang (2026). Van Diest’s graph is the unique smallest witness to the D₃ versus D₄ conjecture of Łuczak, Polcyn and Reiher. Mathesis, version 2. https://doi.org/10.5281/zenodo.25616804
 
 ## Statement progress
 
